@@ -37,7 +37,34 @@ Frontend (HTML) ↔ Backend (Express) ↔ Array/JSON File
 
 ## Project Structure
 
-[Tambahkan struktur folder project]
+rw-rnd-38-kelompok-1/
+│
+├── public/
+│ ├── index.html
+│ ├── admin.html
+│ ├── css/
+│ │ └── style.css
+│ └── js/
+│ ├── feedback.js
+│ └── admin.js
+│
+├── controllers/
+│ └── feedbackController.js
+│
+├── routes/
+│ └── feedbackRoutes.js
+│
+├── services/
+│ └── feedbackService.js
+│
+├── data/
+│ └── feedback.json
+│
+├── app.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
 
 ## Installation and Setup
 
