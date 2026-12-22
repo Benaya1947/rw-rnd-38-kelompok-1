@@ -1,14 +1,10 @@
 # BNCC Internal Event Feedback System
 
-## About the Project
-
-BNCC Internal Event Feedback System is a web-based
-application for collecting and managing feedback from
-BNCC internal events.
+A web-based application designed to collect and manage feedback from BNCC internal events. This system allows participants to submit event feedback and administrators to manage the submitted responses.
 
 ## Team Members
 
-| Name                     | Role               | Task                    |
+| Name                     | Role               | Responsibility          |
 | ------------------------ | ------------------ | ----------------------- |
 | Angelina Tiffany Widiya  | UI/UX Designer     | UI/UX Design            |
 | Athar Sena               | Frontend Developer | Frontend Development    |
@@ -16,74 +12,108 @@ BNCC internal events.
 
 ## Tech Stack
 
-- HTML
-- CSS
-- Vanilla JavaScript
-- Node.js
-- Express.js
-- JSON File Storage
+- **Frontend:** HTML, CSS, Vanilla JavaScript
+- **Backend:** Node.js, Express.js
+- **Data Storage:** JSON File
 
 ## Features
 
-- Submit event feedback
-- View all submitted feedback
-- Update feedback status
-- Delete feedback
-- Rating system (1-5)
+- Submit feedback for BNCC internal events.
+- View all submitted feedback.
+- Update feedback status (`open` / `resolved`).
+- Delete submitted feedback.
+- Submit event ratings from 1 to 5.
+- Add optional comments to feedback.
 
-## Architecture
+## System Architecture
 
-Frontend (HTML) ↔ Backend (Express) ↔ Array/JSON File
+```text
+Frontend (HTML) ↔ Backend (Express) ↔ JSON File
+```
+
+The frontend communicates with the Express backend through REST API endpoints. Feedback data is stored in a JSON file.
 
 ## Project Structure
 
+```text
 rw-rnd-38-kelompok-1/
 │
 ├── public/
-│ ├── index.html
-│ ├── admin.html
-│ ├── css/
-│ │ └── style.css
-│ └── js/
-│ ├── feedback.js
-│ └── admin.js
+│   ├── index.html
+│   ├── admin.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── feedback.js
+│       └── admin.js
 │
 ├── controllers/
-│ └── feedbackController.js
+│   └── feedbackController.js
 │
 ├── routes/
-│ └── feedbackRoutes.js
+│   └── feedbackRoutes.js
 │
 ├── services/
-│ └── feedbackService.js
+│   └── feedbackService.js
 │
 ├── data/
-│ └── feedback.json
+│   └── feedback.json
 │
 ├── app.js
 ├── package.json
 ├── package-lock.json
 ├── .gitignore
 └── README.md
+```
 
 ## Installation and Setup
 
-1. Clone this repository.
-2. Install dependencies:
+### 1. Clone the Repository
 
-   npm install
+```bash
+git clone https://github.com/<USERNAME>/rw-rnd-38-kelompok-1.git
+```
 
-3. Run the development server:
+### 2. Navigate to the Project Directory
 
-   npm run dev
+```bash
+cd rw-rnd-38-kelompok-1
+```
 
-4. Open http://localhost:3000
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the Development Server
+
+```bash
+npm run dev
+```
+
+### 5. Open the Application
+
+Visit the following URL in your browser:
+
+```text
+http://localhost:3000
+```
+
+## API Endpoints
+
+| Method | Endpoint            | Description            |
+| ------ | ------------------- | ---------------------- |
+| GET    | `/api/feedback`     | Retrieve all feedback  |
+| POST   | `/api/feedback`     | Submit new feedback    |
+| PUT    | `/api/feedback/:id` | Update feedback status |
+| DELETE | `/api/feedback/:id` | Delete feedback        |
 
 ## Screenshots
 
 ### Public Feedback Form
 
-![Feedback Form](screenshots/index.png)
+![Public Feedback Form](screenshots/index.png)
 
 ### Admin Panel
 
