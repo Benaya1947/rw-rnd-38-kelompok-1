@@ -199,6 +199,29 @@ Returns a success message and the deleted feedback inside the `data` property.
 | 404         | Feedback not found      |
 | 500         | Internal server error   |
 
+### Validation Rules
+
+The API validates incoming feedback data with the following rules:
+
+**Create Feedback (POST)**
+
+- Name is required and cannot be empty.
+- Event name is required and cannot be empty.
+- Rating must be an integer between 1 and 5.
+- Comment is optional and must be a string if provided.
+- New feedback automatically receives the `open` status.
+
+**Update Feedback (PUT)**
+
+- Status must be either `open` or `resolved`.
+- The feedback ID must exist.
+
+**Error Handling**
+
+- `400 Bad Request`: Invalid input or status.
+- `404 Not Found`: Feedback with the specified ID does not exist.
+- `500 Internal Server Error`: Server-side error.
+
 ### Data Storage
 
 Feedback data is stored in `data/feedback.json`. The JSON file allows submitted feedback to persist even after the server is restarted.
