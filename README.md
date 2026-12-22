@@ -109,6 +109,100 @@ http://localhost:3000
 | PUT    | `/api/feedback/:id` | Update feedback status |
 | DELETE | `/api/feedback/:id` | Delete feedback        |
 
+## API Documentation
+
+### 1. Get All Feedback
+
+**Endpoint:** `GET /api/feedback`
+
+Retrieves all submitted feedback.
+
+**Success Response: `200 OK`**
+
+```json
+[
+  {
+    "id": "generated-uuid",
+    "name": "Benaya",
+    "eventName": "BNCC Web Development Workshop",
+    "rating": 5,
+    "comment": "Materinya sangat menarik!",
+    "status": "open"
+  }
+]
+```
+
+### 2. Create Feedback
+
+**Endpoint:** `POST /api/feedback`
+
+**Request Body:**
+
+```json
+{
+  "name": "Benaya",
+  "eventName": "BNCC Web Development Workshop",
+  "rating": 5,
+  "comment": "Materinya sangat menarik!"
+}
+```
+
+**Success Response: `201 Created`**
+
+```json
+{
+  "message": "Feedback created successfully.",
+  "data": {
+    "id": "generated-uuid",
+    "name": "Benaya",
+    "eventName": "BNCC Web Development Workshop",
+    "rating": 5,
+    "comment": "Materinya sangat menarik!",
+    "status": "open"
+  }
+}
+```
+
+The `id` is generated automatically, and the default status is `open`.
+
+### 3. Update Feedback
+
+**Endpoint:** `PUT /api/feedback/:id`
+
+**Request Body:**
+
+```json
+{
+  "status": "resolved"
+}
+```
+
+**Success Response: `200 OK`**
+
+Returns the updated feedback inside the `data` property.
+
+### 4. Delete Feedback
+
+**Endpoint:** `DELETE /api/feedback/:id`
+
+Deletes feedback based on its ID.
+
+**Success Response: `200 OK`**
+
+Returns a success message and the deleted feedback inside the `data` property.
+
+### Error Responses
+
+| Status Code | Description             |
+| ----------- | ----------------------- |
+| 400         | Invalid input or status |
+| 404         | Feedback not found      |
+| 500         | Internal server error   |
+
+### Data Storage
+
+Feedback data is stored in `data/feedback.json`. The JSON file allows submitted feedback to persist even after the server is restarted.
+
 ## Screenshots
 
 ### Public Feedback Form
