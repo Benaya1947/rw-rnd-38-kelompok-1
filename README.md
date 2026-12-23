@@ -82,7 +82,7 @@ rw-rnd-38-kelompok-1/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<USERNAME>/rw-rnd-38-kelompok-1.git
+git clone https://github.com/Benaya1947/rw-rnd-38-kelompok-1.git
 ```
 
 ### 2. Navigate to the Project Directory
