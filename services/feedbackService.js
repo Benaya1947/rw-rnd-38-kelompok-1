@@ -1,69 +1,79 @@
-const fs = require("fs").promises;
-const path = require("path");
+const pool = require("../config/db");
 const { randomUUID } = require("crypto");
 
-const DATA_PATH = path.join(__dirname, "../data/feedback.json");
-
-async function getAllFeedback() {
-  const data = await fs.readFile(DATA_PATH, "utf-8");
-  return JSON.parse(data);
+async function dbQuery(sql, params = []) {
+  await pool.ready;
+  return pool.query(sql, params);
 }
 
-async function saveFeedback(feedback) {
-  await fs.writeFile(DATA_PATH, JSON.stringify(feedback, null, 2));
+const FEEDBACK_FIELDS = `
+    id,
+    name,
+    event_name AS "eventName",
+    rating,
+    comment,
+    status
+`;
+
+async function getAllFeedback() {
+  const result = await dbQuery(`
+        SELECT ${FEEDBACK_FIELDS}
+        FROM feedbacks
+        ORDER BY created_at DESC, id ASC
+    `);
+
+  return result.rows;
 }
 
 async function createFeedback(feedbackData) {
-  const feedback = await getAllFeedback();
+  const id = randomUUID();
 
-  const newFeedback = {
-    id: randomUUID(),
-    name: feedbackData.name,
-    eventName: feedbackData.eventName,
-    rating: feedbackData.rating,
-    comment: feedbackData.comment || "",
-    status: "open",
-  };
+  const result = await dbQuery(
+    `
+        INSERT INTO feedbacks
+            (id, name, event_name, rating, comment, status)
+        VALUES
+            ($1, $2, $3, $4, $5, $6)
+        RETURNING ${FEEDBACK_FIELDS}
+        `,
+    [
+      id,
+      feedbackData.name,
+      feedbackData.eventName,
+      feedbackData.rating,
+      feedbackData.comment || "",
+      "open",
+    ],
+  );
 
-  feedback.push(newFeedback);
-  await saveFeedback(feedback);
-
-  return newFeedback;
+  return result.rows[0];
 }
 
 async function updateFeedback(id, updateData) {
-  const feedback = await getAllFeedback();
+  const result = await dbQuery(
+    `
+        UPDATE feedbacks
+        SET status = $1
+        WHERE id = $2
+        RETURNING ${FEEDBACK_FIELDS}
+        `,
+    [updateData.status, id],
+  );
 
-  const index = feedback.findIndex((item) => item.id === id);
-
-  if (index === -1) {
-    return null;
-  }
-
-  feedback[index] = {
-    ...feedback[index],
-    ...updateData,
-  };
-
-  await saveFeedback(feedback);
-
-  return feedback[index];
+  return result.rows[0] || null;
 }
 
 async function deleteFeedback(id) {
-  const feedback = await getAllFeedback();
+  const result = await dbQuery(
+    `
+        DELETE FROM feedbacks
+        WHERE id = $1
+        RETURNING ${FEEDBACK_FIELDS}
+        `,
+    [id],
+  );
 
-  const index = feedback.findIndex((item) => item.id === id);
-
-  if (index === -1) {
-    return null;
-  }
-
-  const deletedFeedback = feedback.splice(index, 1)[0];
-
-  await saveFeedback(feedback);
-
-  return deletedFeedback;
+  return result.rows[0] || null;
 }
 
 module.exports = {
