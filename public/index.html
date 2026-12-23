@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BNCC Event Feedback</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✿</span>
+        <span>BNCC Event Feedback</span>
+      </a>
+      <nav>
+        <a class="nav-link active" href="index.html">Feedback Form</a>
+        <a class="nav-link" href="admin.html">Admin Panel</a>
+      </nav>
+    </header>
+
+    <main class="form-page">
+      <section class="feedback-card">
+        <h1>Share Your Event Feedback</h1>
+        <p class="intro">
+          Tell us about your experience at our workshop, seminar, or internal
+          class so we can keep improving.
+        </p>
+
+        <form id="feedbackForm">
+          <label for="name">Your Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Enter your full name"
+            maxlength="100"
+            required
+          />
+
+          <label for="eventName">Event Name</label>
+          <input
+            id="eventName"
+            name="eventName"
+            type="text"
+            placeholder="e.g. RnD Internal Workshop"
+            maxlength="150"
+            required
+          />
+
+          <fieldset class="rating-field">
+            <legend>Rating</legend>
+            <div class="rating-options" id="ratingOptions">
+              <label class="rating-option">
+                <input type="radio" name="rating" value="1" required />
+                <span class="rating-number">1</span
+                ><span class="rating-word">Poor</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="2" />
+                <span class="rating-number">2</span
+                ><span class="rating-word">Fair</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="3" />
+                <span class="rating-number">3</span
+                ><span class="rating-word">Good</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="4" />
+                <span class="rating-number">4</span
+                ><span class="rating-word">Very Good</span>
+              </label>
+              <label class="rating-option">
+                <input type="radio" name="rating" value="5" />
+                <span class="rating-number">5</span
+                ><span class="rating-word">Excellent</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="comment"
+            >Comment <span class="optional">(optional)</span></label
+          >
+          <textarea
+            id="comment"
+            name="comment"
+            rows="4"
+            maxlength="1000"
+            placeholder="What went well? What could be improved?"
+          ></textarea>
+
+          <button class="primary-button" type="submit" id="submitButton">
+            Submit Feedback
+          </button>
+          <p
+            class="form-message"
+            id="formMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2026 Research &amp; Development — BNCC 38 Alam Sutera
+    </footer>
+    <script src="/js/config.js"></script>
+    <script src="/js/feedback.js"></script>
+  </body>
+</html>

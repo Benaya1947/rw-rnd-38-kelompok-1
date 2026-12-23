@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "1",
+    "name": "Andi Pratama",
+    "eventName": "Web Development Workshop",
+    "rating": 5,
+    "comment": "Materinya sangat menarik dan mudah dipahami. Mentornya juga sangat membantu!",
+    "status": "resolved"
+  },
+  {
+    "id": "2",
+    "name": "Sarah Putri",
+    "eventName": "AI Application Development Workshop",
+    "rating": 4,
+    "comment": "Workshop-nya seru dan memberikan banyak insight baru tentang AI.",
+    "status": "open"
+  },
+  {
+    "id": "3",
+    "name": "Kevin Wijaya",
+    "eventName": "Git and GitHub Workshop",
+    "rating": 3,
+    "comment": "Materinya cukup bagus, tetapi waktu praktik terasa kurang.",
+    "status": "open"
+  },
+  {
+    "id": "4",
+    "name": "Nadia Amelia",
+    "eventName": "Company Visit to BCA",
+    "rating": 5,
+    "comment": "Pengalaman yang sangat berkesan. Saya jadi lebih memahami penerapan teknologi di industri perbankan.",
+    "status": "resolved"
+  },
+  {
+    "id": "5",
+    "name": "Rizky Saputra",
+    "eventName": "BNCC Welcome Session",
+    "rating": 4,
+    "comment": "",
+    "status": "open"
+  },
+  {
+    "id": "6",
+    "name": "Michelle Tan",
+    "eventName": "UI/UX Design Workshop",
+    "rating": 2,
+    "comment": "Materi cukup menarik, tetapi penjelasan beberapa topik terlalu cepat.",
+    "status": "open"
+  }
+]

@@ -24,14 +24,19 @@ A web-based application designed to collect and manage feedback from BNCC intern
 - Delete submitted feedback.
 - Submit event ratings from 1 to 5.
 - Add optional comments to feedback.
+- Filter and manage feedback through the Admin Panel.
 
 ## System Architecture
 
 ```text
-Frontend (HTML) ↔ Backend (Express) ↔ JSON File
+Frontend (HTML, CSS, JavaScript)
+                ↕
+        Backend (Express.js)
+                ↕
+        JSON File Storage
 ```
 
-The frontend communicates with the Express backend through REST API endpoints. Feedback data is stored in a JSON file.
+The frontend communicates with the Express backend through REST API endpoints. Feedback data is stored in a JSON file and remains available after the server is restarted.
 
 ## Project Structure
 
@@ -44,6 +49,7 @@ rw-rnd-38-kelompok-1/
 │   ├── css/
 │   │   └── style.css
 │   └── js/
+│       ├── config.js
 │       ├── feedback.js
 │       └── admin.js
 │
@@ -67,6 +73,11 @@ rw-rnd-38-kelompok-1/
 ```
 
 ## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
 
 ### 1. Clone the Repository
 
@@ -94,10 +105,18 @@ npm run dev
 
 ### 5. Open the Application
 
-Visit the following URL in your browser:
+Visit the following URLs in your browser:
+
+**Public Feedback Form**
 
 ```text
-http://localhost:3000
+http://localhost:3000/
+```
+
+**Admin Panel**
+
+```text
+http://localhost:3000/admin.html
 ```
 
 ## API Endpoints
@@ -169,6 +188,8 @@ The `id` is generated automatically, and the default status is `open`.
 
 **Endpoint:** `PUT /api/feedback/:id`
 
+Updates the status of an existing feedback entry.
+
 **Request Body:**
 
 ```json
@@ -222,9 +243,31 @@ The API validates incoming feedback data with the following rules:
 - `404 Not Found`: Feedback with the specified ID does not exist.
 - `500 Internal Server Error`: Server-side error.
 
-### Data Storage
+## Data Storage
 
-Feedback data is stored in `data/feedback.json`. The JSON file allows submitted feedback to persist even after the server is restarted.
+Feedback data is stored in `data/feedback.json`.
+
+The application uses JSON File Storage to persist feedback data, allowing submitted feedback to remain available even after the server is restarted.
+
+## Seed Data
+
+The project includes six initial sample feedback entries in `data/feedback.json`.
+
+The seed data contains different:
+
+- Participant names.
+- Event names.
+- Ratings (1–5).
+- Feedback comments.
+- Feedback statuses (`open` and `resolved`).
+
+This allows users to explore the Admin Panel immediately after running the application.
+
+To reset the application data, replace the contents of `data/feedback.json` with an empty array:
+
+```json
+[]
+```
 
 ## Screenshots
 
